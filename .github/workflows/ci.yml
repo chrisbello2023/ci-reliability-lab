@@ -1,0 +1,63 @@
+name: EUNICE AI Validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: eunice-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm ci
+      - run: npm run lint
+  unit-tests:
+    name: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm ci
+      - run: npm test
+  integration-tests:
+    name: integration-tests
+    needs: [unit-tests]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm ci
+      - run: npm run test:integration
+  validation-summary:
+    name: validation-summary
+    needs: [lint, unit-tests, integration-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require lint and unit-tests; integration may only be skipped on pull_request
+        env:
+          LINT: ${{ needs.lint.result }}
+          UNIT: ${{ needs.unit-tests.result }}
+          INTEGRATION: ${{ needs.integration-tests.result }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "lint=$LINT unit=$UNIT integration=$INTEGRATION event=$EVENT"
+          [ "$LINT" = "success" ] || { echo "lint must succeed"; exit 1; }
+          [ "$UNIT" = "success" ] || { echo "unit-tests must succeed"; exit 1; }
+          case "$INTEGRATION" in
+            success) ;;
+            skipped) [ "$EVENT" = "pull_request" ] || { echo "integration skipped outside pull_request"; exit 1; } ;;
+            *) echo "integration must succeed or be skipped on pull_request"; exit 1 ;;
+          esac
+          echo "validation passed"
