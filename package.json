@@ -1,0 +1,12 @@
+{
+  "name": "eunice-ai-ci-sample",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Synthetic Node.js fixture for a GitHub Actions required-check investigation",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "lint": "node --check src/healthcheck.js",
+    "test": "node --test",
+    "test:integration": "node --test \"tests/integration/**/*.test.js\""
+  }
+}

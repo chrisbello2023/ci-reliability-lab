@@ -1,0 +1,9 @@
+PASS 01 PR, all pass, integration skipped         expected=0 got=0
+PASS 02 PR, lint fails                            expected=1 got=1
+PASS 03 PR, unit-tests fails                      expected=1 got=1
+PASS 04 PR, integration fails                     expected=1 got=1
+PASS 05 push, integration skipped (invalid)       expected=1 got=1
+PASS 06 push, all pass                            expected=0 got=0
+PASS 07 PR, integration cancelled                 expected=1 got=1
+PASS 08 PR, lint skipped (upstream missing)       expected=1 got=1
+passed=8 failed=0
