@@ -16,3 +16,4 @@ npm install
 npm run lint && npm test && npm run test:integration
 bash regression/run-scenarios.sh
 ```
+a-aggregator run 1 2026-12-13T19:50:35Z

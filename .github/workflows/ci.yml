@@ -1,3 +1,5 @@
+# Updated: workflow lives in .github/workflows; validation-summary now checks every
+# result explicitly. Integration may be skipped on pull_request only.
 name: EUNICE AI Validation
 on:
   pull_request:
