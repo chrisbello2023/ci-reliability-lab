@@ -19,3 +19,4 @@ bash regression/run-scenarios.sh
 a-aggregator run 1 2026-12-13T19:50:35Z
 a-aggregator run 1 2026-12-13T20:07:49Z
 a-aggregator run 1 2026-12-14T02:44:59Z
+a-aggregator run 1 2026-12-14T18:06:35Z
