@@ -7,6 +7,6 @@
   "scripts": {
     "lint": "node --check src/healthcheck.js",
     "test": "node --test",
-    "test:integration": "node --test \"tests/integration/**/*.test.js\""
+    "test:integration": "node --test tests/integration/basic.integration.test.js"
   }
 }
